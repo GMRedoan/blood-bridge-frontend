@@ -10,7 +10,7 @@ import Animate from "@/components/Reusable/Animate";
 import ContactForm from "./_components/contactForm";
 
 export const metadata = {
-  title: "Contact Us",
+  title: "Contact Us | Blood Bridge",
   description:
     "Questions about donating blood, requesting help or supporting a campaign? Get in touch with our team.",
 };

@@ -20,7 +20,7 @@ export interface IDeleteUser {
 export interface IDeleteUserResponse {
   success: boolean;
   message: string;
-  data: IDeleteUser;
+  data: IDeleteUser[];
 }
 
 export interface GetUsersResponse {

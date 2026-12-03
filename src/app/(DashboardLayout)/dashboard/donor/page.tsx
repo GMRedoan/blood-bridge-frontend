@@ -5,6 +5,11 @@ import DonorDashboard from "./_components/DonorDashboard";
 import { safe, toArray } from "@/lib/safe";
 import { IDonationItem, IDonationRaw } from "@/types/donor/donor";
 
+export const metadata = {
+  title: "Donor Dashboard | Dashboard",
+  description: "Donor dashboard page",
+};
+
 const toDonation = (d: IDonationRaw): IDonationItem => ({
   id: d.id,
   date: d.donationDate ?? d.donatedAt ?? d.createdAt,

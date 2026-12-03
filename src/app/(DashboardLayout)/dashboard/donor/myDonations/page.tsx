@@ -11,6 +11,10 @@ import {
   HeartHandshake,
 } from "lucide-react";
 
+export const metadata = {
+  title: "My Donations | Dashboard",
+};
+
 const Page = async () => {
   const response = await myDonations();
   const withTime = { hour: "2-digit", minute: "2-digit" } as const;

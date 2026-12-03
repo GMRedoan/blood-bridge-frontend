@@ -2,10 +2,15 @@ import { deleteUser, getAllUsers, updateUserStatus } from "@/server/admin/admin.
 import UserManagementTable from "./_components/UserManagementTable";
 import { IGetUserProfile } from "@/types/user/user";
 
+export const metadata = {
+  title: "User Management | Dashboard",
+  description: "Manage users in the dashboard",
+};
+
 const Page = async () => {
   const response = await getAllUsers();
   const allUsers: IGetUserProfile[] = Array.isArray(response?.data)
-    ? response.data
+    ? response.data 
     : response?.data
       ? [response.data]
       : [];

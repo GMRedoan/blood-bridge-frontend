@@ -5,6 +5,11 @@ import {
 import { getUser } from "@/server/user/user.service";
 import ContributionHistory from "./_components/ContributionHistory";
 
+export const metadata = {
+  title: "Contribution History | Dashboard",
+  description: "Contribution history page",
+};
+
 const page = async () => {
   const user = await getUser();
   const isAdmin = user.data?.role === "ADMIN";
