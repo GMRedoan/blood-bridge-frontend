@@ -194,7 +194,7 @@ const CampaignsPage = ({
                     {/* Banner */}
                     <div className="relative flex h-28 items-center justify-center bg-linear-to-br from-primary/20 to-primary/5">
                       <HeartHandshake className="h-12 w-12 text-primary/60 transition-transform group-hover:scale-110" />
-                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-green-500/80 px-2.5 py-1 text-xs font-semibold">
+                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-background border border-green-300 text-green-500 px-2.5 py-1 text-xs font-semibold">
                         <BadgeCheck className="h-3.5 w-3.5" />
                         Verified
                       </span>

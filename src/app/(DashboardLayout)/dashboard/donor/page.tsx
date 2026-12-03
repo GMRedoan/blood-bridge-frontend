@@ -1,18 +1,17 @@
 import { getMyContributionHistory } from "@/server/contribution/contribution.service";
 import { getMatchingRequest, myDonations } from "@/server/donor/donor.service";
 import { getUser } from "@/server/user/user.service";
-import DonorDashboard, { DonationItem } from "./_components/DonorDashboard";
+import DonorDashboard from "./_components/DonorDashboard";
+import { safe, toArray } from "@/lib/safe";
+import { IDonationItem, IDonationRaw } from "@/types/donor/donor";
 
-const safe = async <T,>(promise: Promise<T>): Promise<T | null> => {
-  try {
-    return await promise;
-  } catch {
-    return null;
-  }
-};
-
-const toArray = <T,>(data: unknown): T[] =>
-  Array.isArray(data) ? (data as T[]) : data ? [data as T] : [];
+const toDonation = (d: IDonationRaw): IDonationItem => ({
+  id: d.id,
+  date: d.donationDate ?? d.donatedAt ?? d.createdAt,
+  units: Number(d.units ?? d.unitsDonated ?? 1),
+  hospital: d.hospitalName ?? d.request?.hospitalName ?? "Hospital",
+  status: d.status ?? "COMPLETED",
+});
 
 const Page = async () => {
   const [userRes, contribRes, matchRes, donationRes] = await Promise.all([
@@ -22,15 +21,7 @@ const Page = async () => {
     safe(myDonations()),
   ]);
 
-  const donations: DonationItem[] = toArray<any>(donationRes?.data).map(
-    (d) => ({
-      id: d.id,
-      date: d.donationDate ?? d.donatedAt ?? d.createdAt,
-      units: Number(d.units ?? d.unitsDonated ?? 1),
-      hospital: d.hospitalName ?? d.request?.hospitalName ?? "Hospital",
-      status: d.status ?? "COMPLETED",
-    }),
-  );
+  const donations = toArray<IDonationRaw>(donationRes?.data).map(toDonation);
 
   return (
     <DonorDashboard

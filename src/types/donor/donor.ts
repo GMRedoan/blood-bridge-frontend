@@ -8,15 +8,15 @@ export type BloodGroup =
   | "O_POS"
   | "O_NEG";
 
- export const bloodGroupLabels: Record<BloodGroup, string> = {
-    A_POS: "A+",
-    A_NEG: "A-",
-    B_POS: "B+",
-    B_NEG: "B-",
-    AB_POS: "AB+",
-    AB_NEG: "AB-",
-    O_POS: "O+",
-    O_NEG: "O-",
+export const bloodGroupLabels: Record<BloodGroup, string> = {
+  A_POS: "A+",
+  A_NEG: "A-",
+  B_POS: "B+",
+  B_NEG: "B-",
+  AB_POS: "AB+",
+  AB_NEG: "AB-",
+  O_POS: "O+",
+  O_NEG: "O-",
 };
 
 export const getBloodGroupLabel = (value: unknown): string =>
@@ -24,11 +24,11 @@ export const getBloodGroupLabel = (value: unknown): string =>
   String(value ?? "Unknown");
 
 export const formatBloodGroup = (bloodGroup?: BloodGroup | null): string => {
-    if (!bloodGroup) return "N/A";
+  if (!bloodGroup) return "N/A";
 
-    return bloodGroupLabels[bloodGroup] ?? "N/A";
-  };
- 
+  return bloodGroupLabels[bloodGroup] ?? "N/A";
+};
+
 export const bloodGroups: { value: BloodGroup; label: string }[] = [
   { value: "A_POS", label: "A+" },
   { value: "A_NEG", label: "A-" },
@@ -38,7 +38,7 @@ export const bloodGroups: { value: BloodGroup; label: string }[] = [
   { value: "AB_NEG", label: "AB-" },
   { value: "O_POS", label: "O+" },
   { value: "O_NEG", label: "O-" },
-]
+];
 
 export interface IDonorProfile {
   bloodGroup: BloodGroup | null;
@@ -76,5 +76,31 @@ export interface ICreateDonation {
 export interface ICreateDonationResponse {
   success: boolean;
   message: string;
-  data: ICreateDonation;
+  data: ICreateDonation[];
+}
+
+export interface IDonationItem {
+  id: string;
+  date: string;
+  units: number;
+  hospital: string;
+  status: string;
+}
+
+export interface IDonationRaw {
+  id: string;
+  donationDate?: string;
+  donatedAt?: string;
+  createdAt: string;
+  units?: number;
+  unitsDonated?: number;
+  hospitalName?: string;
+  status?: string;
+  request?: { hospitalName?: string };
+}
+
+export interface IDonationItemResponse {
+  success: boolean;
+  message: string;
+  data: IDonationRaw[];
 }

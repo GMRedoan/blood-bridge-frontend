@@ -14,11 +14,7 @@ import {
 const Page = async () => {
   const response = await myDonations();
   const withTime = { hour: "2-digit", minute: "2-digit" } as const;
-  const donations: ICreateDonation[] = Array.isArray(response?.data)
-    ? response.data
-    : response?.data
-      ? [response.data]
-      : [];
+  const donations = response.data as ICreateDonation[];
 
   return (
     <main className="min-h-screen space-y-7 p-6">

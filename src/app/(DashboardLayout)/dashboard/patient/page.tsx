@@ -1,15 +1,8 @@
 import RequesterDashboard from "@/components/dashboard/RequesterDashboard";
+import { safe } from "@/lib/safe";
 import { getMyContributionHistory } from "@/server/contribution/contribution.service";
 import { myBloodRequests } from "@/server/patient/patient.service";
 import { getUser } from "@/server/user/user.service";
-
-const safe = async <T,>(promise: Promise<T>): Promise<T | null> => {
-  try {
-    return await promise;
-  } catch {
-    return null;
-  }
-};
 
 const toArray = <T,>(data: unknown): T[] =>
   Array.isArray(data) ? (data as T[]) : data ? [data as T] : [];

@@ -3,14 +3,7 @@ import { myCampaign } from "@/server/campaign/campaign.service";
 import { getUser } from "@/server/user/user.service";
 import { myBloodRequests } from "@/server/patient/patient.service";
 import RequesterDashboard from "@/components/dashboard/RequesterDashboard";
-
-const safe = async <T,>(promise: Promise<T>): Promise<T | null> => {
-  try {
-    return await promise;
-  } catch {
-    return null;
-  }
-};
+import { safe } from "@/lib/safe";
 
 const toArray = <T,>(data: unknown): T[] =>
   Array.isArray(data) ? (data as T[]) : data ? [data as T] : [];
